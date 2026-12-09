@@ -1,0 +1,87 @@
+Title : Introduction to Digital Differential Analyzer Algorithm
+
+Digital differential analyzer (DDA) is used for linear interpolation of variables over an interval between
+given start, end points and for rasterization of lines, triangles and polygons.
+Using DDA Algorithm, Write a C-Program to draw a line segment between two given points.
+
+Objectives:
+1. To implement DDA Algorithm for drawing a line segment between two given endpoints
+A (x1,y1) and B(x2,y2)
+
+Introduction:
+DDA Algorithm is an incremental scan conversion method. 
+Here each step is calculated using the results of preceding step.
+
+
+Its basic principle is to move one coordinate by a unit step and calculate
+ the corresponding value of the other coordinate. The coordinate that has the greater difference 
+ between its starting and ending values is considered the major axis.
+
+For example, if dx=10 and dy=5, the x-axis is selected as the major axis. 
+Therefore, x is increased by 1 at every step, while the corresponding y-coordinate is calculated using the slope.
+
+There are two possible cases in the DDA algorithm:
+
+Case 1: When |m| ≤ 1
+
+When the absolute value of the slope is less than or equal to 1, 
+the x-axis is considered the major axis.
+In this case, we increase the x-coordinate by 1 at each step and 
+calculate the corresponding y-coordinate.
+
+We know that the slope of a line is:
+∆ y = m ∆ x
+y2-y1 = m (x2-x1)
+
+In general terms we can say that y i+1 - yi = m(x i+1 - xi ). But here ∆ x = 1; therefore the equation
+reduces to y i+1= yi + m = yi + dy/dx.
+
+Case 2: When |m| > 1
+
+When the absolute value of the slope is greater than 1, the y-axis becomes the major axis.
+
+Here, we increase the y-coordinate by 1 at each step and calculate the corresponding x-coordinate.
+
+Using the slope equation:
+
+∆ y = m ∆ x
+y2-y1 = m (x2-x1)
+
+
+Algorithm:
+
+Algorithm
+
+1. Start the program.
+2. Declare the required variables: x, y, x1, y1, x2, y2, dx, dy, steps, xi, yi, k.
+3. Initialize the graphics driver and graphics mode using DETECT and initgraph().
+4. Read the starting point (x1, y1) and ending point (x2, y2) from the user.
+5. Assign the starting coordinates to the variables:
+    * x = x1
+    * y = y1
+6. Calculate the differences between the two endpoints:
+    * dx = x2 - x1
+    * dy = y2 - y1
+7. Determine the number of steps:
+    * If abs(dx) > abs(dy), assign steps = abs(dx).
+    * Otherwise, assign steps = abs(dy).
+8. Calculate the incremental values:
+    * xi = dx / steps
+    * yi = dy / steps
+9. Plot the initial point (x1, y1) using putpixel().
+10. Repeat the following operations until all steps are completed:
+    * Increase x by xi.
+    * Increase y by yi.
+    * Round the calculated coordinates to the nearest integer.
+    * Plot the pixel at the new coordinates using putpixel().
+11. Display the required text on the graphics screen.
+12. Close the graphics mode using closegraph().
+13. Stop the program.
+
+
+
+Conclusion:
+
+1. In this lab, we learned about DDA and its algorithmic use.
+2. In this lab, we plotted pixels using putpixel and learned about using 
+different colors.
